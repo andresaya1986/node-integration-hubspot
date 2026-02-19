@@ -1,0 +1,34 @@
+doctype html
+html
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width,initial-scale=1')
+    title HubSpot - Custom Objects
+    link(rel='stylesheet' href='/css/style.css')
+  body
+    header
+      h1 Custom Object List
+      a(href='/update-cobj') Add to this table
+    main
+      if items.length === 0
+        p No records found.
+      else
+        table
+          thead
+            tr
+              th ID
+              th Name
+              th Programa Interés
+              th Canal Origen
+          tbody
+            each item in items
+              tr
+                td= item.id
+                td= item.properties.name
+                td= item.properties.programa_interes
+                td= item.properties.canal_origen
+    footer
+      if hubspotAccountId && hubspotObjectType
+        p
+          | List view: 
+          a(href=`https://app.hubspot.com/contacts/${hubspotAccountId}/objects/${hubspotObjectType}/views/all/list` target='_blank') Open in HubSpot
